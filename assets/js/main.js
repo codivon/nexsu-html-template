@@ -670,3 +670,258 @@
   });
 
 })();
+
+/* ==================== v1.1 widgets (Genius / Loot / Pulse / VRAM / XP / Drop / Streams / Serial) ==================== */
+document.addEventListener('DOMContentLoaded', function () {
+  var $ = function (s, c) { return (c || document).querySelector(s); };
+  var $$ = function (s, c) { return Array.prototype.slice.call((c || document).querySelectorAll(s)); };
+  var fa = function (n) { return String(n).replace(/\d/g, function (d) { return '۰۱۲۳۴۵۶۷۸۹'[d]; }); };
+  var money = function (n) { return fa(String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ',')); };
+
+  /* [NX-100] Build Genius */
+  var gen = $('[data-genius]');
+  if (gen) {
+    var gSel = { budget: null, use: null };
+    var RIGS = {
+      '40-game': { n: 'NEXSU Spark 4060', t: 'ورود به دنیای 1440fps', s: ['RTX 4060 8GB', 'Ryzen 5 8600G', '16GB DDR5'], p: 42500000 },
+      '40-stream': { n: 'NEXSU Stream One', t: 'استریم 1080p60 روان', s: ['RTX 4070 12GB', 'i5-14600KF', '32GB DDR5'], p: 68500000 },
+      '60-game': { n: 'NEXSU Vector 4070S', t: 'قهرمان 1440p اولترا', s: ['RTX 4070 Super', 'Ryzen 7 9700X', '32GB DDR5'], p: 92000000 },
+      '60-stream': { n: 'NEXSU Stream Pro', t: 'دوال PC + استریم همزمان', s: ['RTX 4070 Ti Super', 'i7-14700KF', '32GB DDR5'], p: 118000000 },
+      '80-game': { n: 'NEXSU Titan 4080S', t: '4K توان‌مند بی‌رحمانه', s: ['RTX 4080 Super', 'Ryzen 7 9800X3D', '32GB DDR5 6400'], p: 152000000 },
+      '80-render': { n: 'NEXSU Studio 7950X', t: 'رندر و ادیت حرفه‌ای', s: ['RTX 4080 Super', 'Ryzen 9 7950X', '64GB DDR5'], p: 165000000 },
+      '120-game': { n: 'NEXSU Titan 5090', t: 'پادشاه مطلق 4K/240', s: ['RTX 5090 32GB', 'Ryzen 9 9950X3D', '64GB DDR5'], p: 218000000 },
+      '120-render': { n: 'NEXSU Beast 5090', t: 'ورک‌استیشن بی‌رقیب', s: ['RTX 5090 32GB', 'Threadripper پرو', '128GB DDR5'], p: 295000000 }
+    };
+    function gRender() {
+      var box = $('.nx-genius-res', gen);
+      if (!gSel.budget || !gSel.use) return;
+      box.innerHTML = '<span class="nx-typing"><i></i><i></i><i></i></span><p style="margin-top:10px;font-size:12px;color:var(--muted)">در حال تحلیل بهترین ترکیب...</p>';
+      setTimeout(function () {
+        var r = RIGS[gSel.budget + '-' + gSel.use] || RIGS['60-game'];
+        box.innerHTML = '<div class="nx-genius-rig"><b>' + r.n + '</b><span>' + r.t + '</span>' +
+          '<div class="nx-pcard-specs">' + r.s.map(function (x) { return '<span>' + x + '</span>'; }).join('') + '</div>' +
+          '<div class="nx-genius-price">' + money(String(r.p)) + ' <small style="font-size:11px;color:var(--muted)">تومان</small></div>' +
+          '<a href="category.html" class="nx-btn nx-btn--primary nx-btn--sm" style="margin-top:12px">مشاهده و سفارش</a></div>';
+      }, 900);
+    }
+    $$('[data-genius-budget]', gen).forEach(function (b) {
+      b.addEventListener('click', function () {
+        $$('[data-genius-budget]', gen).forEach(function (x) { x.classList.remove('is-on'); });
+        b.classList.add('is-on'); gSel.budget = b.getAttribute('data-genius-budget'); gRender();
+      });
+    });
+    $$('[data-genius-use]', gen).forEach(function (b) {
+      b.addEventListener('click', function () {
+        $$('[data-genius-use]', gen).forEach(function (x) { x.classList.remove('is-on'); });
+        b.classList.add('is-on'); gSel.use = b.getAttribute('data-genius-use'); gRender();
+      });
+    });
+  }
+
+  /* [NX-101] Loot Box */
+  var loot = $('[data-loot]');
+  if (loot) {
+    var PRIZES = [
+      { n: 'ماوس Phantom Pro Wireless', s: '26K DPI — 54gr', p: 2890000 },
+      { n: 'کیت RAM Vortex RGB 16GB', s: 'DDR5 6000 CL30', p: 4350000 },
+      { n: 'SSD Bolt NVMe 1TB Gen4', s: '7400MB/s خواندن', p: 3890000 },
+      { n: 'هدست Sonic 7.1 Gaming', s: 'درایور 50mm', p: 3290000 },
+      { n: 'فن آرام Storm 120 x3', s: 'RGB — 22dBA', p: 1850000 }
+    ];
+    var lootBox = $('.nx-loot-box', loot);
+    lootBox.addEventListener('click', function () {
+      if (loot.classList.contains('is-open')) return;
+      loot.classList.add('is-shake');
+      setTimeout(function () {
+        loot.classList.remove('is-shake');
+        loot.classList.add('is-open');
+        var z = PRIZES[Math.floor(Math.random() * PRIZES.length)];
+        $('.nx-loot-prize', loot).innerHTML =
+          '<b style="font-size:13px;color:var(--muted)">جعبه باز شد و این جایزه‌ی توست:</b>' +
+          '<div class="nx-genius-rig" style="margin-top:8px"><b>' + z.n + '</b><span>' + z.s + '</span>' +
+          '<div class="nx-genius-price" style="margin-top:8px">' + money(String(z.p)) + ' <small style="font-size:11px;color:var(--muted)">تومان</small></div>' +
+          '<div style="display:flex;gap:10px;margin-top:12px;flex-wrap:wrap"><a href="cart.html" class="nx-btn nx-btn--primary nx-btn--sm">با ۴۰٪ تخفیف بردنش</a>' +
+          '<button class="nx-btn nx-btn--ghost nx-btn--sm" data-loot-again>یک‌بار دیگر</button></div></div>';
+        $('[data-loot-again]', loot).addEventListener('click', function () {
+          loot.classList.remove('is-open');
+          $('.nx-loot-prize', loot).innerHTML = '<p style="font-size:12.5px;color:var(--muted)">جعبه دوباره بسته شد. یک شانس دیگر؟</p>';
+        });
+      }, 520);
+    });
+  }
+
+  /* [NX-102] Price Pulse */
+  var pulse = $('[data-pulse]');
+  if (pulse) {
+    var DATA = {
+      '7': [86, 88, 87, 90, 92, 91, 94],
+      '30': [99, 97, 95, 96, 93, 94, 91, 92, 89, 91, 88, 90, 87, 89, 86, 88, 85, 87, 89, 86, 88, 85, 87, 86, 88, 87, 89, 88, 90, 89],
+      '90': [112, 110, 108, 109, 106, 104, 105, 103, 101, 102, 99, 100, 97, 98, 96, 97, 95, 96, 94, 95, 93, 94, 92, 93, 91, 92, 90, 91, 89, 90]
+    };
+    var lbl = { '7': 'هفته گذشته', '30': 'ماه گذشته', '90': 'سه ماه' };
+    function draw(range) {
+      var d = DATA[range];
+      var w = 560, h = 150, min = Math.min.apply(null, d), max = Math.max.apply(null, d), pad = 8;
+      var pts = d.map(function (v, i) {
+        var x = pad + (w - pad * 2) * (i / (d.length - 1));
+        var y = pad + (h - pad * 2) * (1 - (v - min) / (max - min || 1));
+        return [x, y];
+      });
+      var line = pts.map(function (p) { return p[0].toFixed(1) + ',' + p[1].toFixed(1); }).join(' ');
+      var svg = $('.nx-pulse-svg', pulse);
+      svg.innerHTML =
+        '<defs><linearGradient id="ppg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--volt);stop-opacity:.32"/><stop offset="1" style="stop-color:var(--volt);stop-opacity:0"/></linearGradient></defs>' +
+        '<polygon points="' + pad + ',' + (h - pad) + ' ' + line + ' ' + (w - pad) + ',' + (h - pad) + '" style="fill:url(#ppg)"/>' +
+        '<polyline points="' + line + '" style="fill:none;stroke:var(--volt);stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round"/>';
+      svg.setAttribute('viewBox', '0 0 ' + w + ' ' + h);
+      var dot = $('.nx-pulse-dot', pulse), tip = $('.nx-pulse-tip', pulse);
+      svg.addEventListener('mousemove', function (e) {
+        var r = svg.getBoundingClientRect();
+        var rel = (e.clientX - r.left) / r.width;
+        var i = Math.max(0, Math.min(d.length - 1, Math.round(rel * (d.length - 1))));
+        dot.style.left = (pts[i][0] / w * 100) + '%';
+        dot.style.top = (pts[i][1] / h * 100) + '%';
+        tip.textContent = 'روز ' + fa(i + 1) + ' — ' + money(String(d[i])) + ' میلیون';
+      });
+      $$('[data-pulse-range]', pulse).forEach(function (b) { b.classList.toggle('is-on', b.getAttribute('data-pulse-range') === range); });
+      $('.nx-pulse-sub', pulse).textContent = lbl[range];
+      var delta = ((d[d.length - 1] - d[0]) / d[0] * 100);
+      var el = $('.nx-pulse-delta', pulse);
+      el.className = 'nx-pulse-delta ' + (delta <= 0 ? 'down' : 'up');
+      el.textContent = (delta <= 0 ? '▼ ' : '▲ ') + fa(Math.abs(delta).toFixed(1)) + '٪ در ' + lbl[range];
+    }
+    $$('[data-pulse-range]', pulse).forEach(function (b) {
+      b.addEventListener('click', function () { draw(b.getAttribute('data-pulse-range')); });
+    });
+    var alertBtn = $('[data-pulse-alert]', pulse);
+    if (alertBtn) alertBtn.addEventListener('click', function () {
+      var on = alertBtn.classList.toggle('is-on');
+      alertBtn.innerHTML = on
+        ? '<svg width="15" height="15"><use href="#i-check"/></svg> خبرم کن فعال شد'
+        : '<svg width="15" height="15"><use href="#i-bell"/></svg> خبرم کن وقتی موجود شد';
+    });
+    draw('30');
+  }
+
+  /* [NX-103] VRAM calc */
+  var vram = $('[data-vram]');
+  if (vram) {
+    var NEED = {
+      'cyber': { n: 'Cyber Odyssey 2177', v: [7, 9, 12] },
+      'warfare': { n: 'Call of Duty: Warfare X', v: [8, 10, 14] },
+      'arena': { n: 'Arena Legends (eSport)', v: [4, 5, 7] },
+      'flight': { n: 'Sky Simulator Pro', v: [9, 11, 15] }
+    };
+    var resIdx = 1; /* 1080=0,1440=1,4k=2 */
+    var qMul = 1; /* medium .8, high 1, ultra 1.25 */
+    function calc() {
+      var g = NEED[$('[data-vram-game].is-on', vram).getAttribute('data-vram-game')];
+      var need = g.v[resIdx] * qMul;
+      var steps = [2, 4, 6, 8, 12, 16, 24];
+      $$('.nx-vram-scale i', vram).forEach(function (seg, i) {
+        seg.classList.toggle('fill', steps[i] <= need);
+        seg.classList.toggle('over', steps[i] < need);
+      });
+      var v = $('.nx-vram-verdict', vram);
+      var rec = steps.find(function (s) { return s >= need; }) || 24;
+      if (need <= 8) { v.className = 'nx-vram-verdict ok'; v.innerHTML = '<svg width="15" height="15"><use href="#i-check"/></svg> ' + fa(need.toFixed(1)) + 'GB کافی است — کارت 8GB به بالا راحت جواب می‌دهد'; }
+      else if (need <= 14) { v.className = 'nx-vram-verdict warn'; v.innerHTML = '<svg width="15" height="15"><use href="#i-bell"/></svg> ' + fa(need.toFixed(1)) + 'GB نیاز داری — حداقل ' + fa(rec) + 'GB پیشنهاد می‌شود'; }
+      else { v.className = 'nx-vram-verdict bad'; v.innerHTML = '<svg width="15" height="15"><use href="#i-flame"/></svg> ' + fa(need.toFixed(1)) + 'GB! فقط کارت‌های 16GB+ (سری 5090/4090) این صحنه را میدان می‌دهند'; }
+      $('.nx-vram-game-lbl', vram).textContent = g.n;
+    }
+    $$('[data-vram-game]', vram).forEach(function (b) {
+      b.addEventListener('click', function () {
+        $$('[data-vram-game]', vram).forEach(function (x) { x.classList.remove('is-on'); });
+        b.classList.add('is-on'); calc();
+      });
+    });
+    $$('[data-vram-res]', vram).forEach(function (b) {
+      b.addEventListener('click', function () {
+        $$('[data-vram-res]', vram).forEach(function (x) { x.classList.remove('is-on'); });
+        b.classList.add('is-on'); resIdx = +b.getAttribute('data-vram-res'); calc();
+      });
+    });
+    $$('[data-vram-q]', vram).forEach(function (b) {
+      b.addEventListener('click', function () {
+        $$('[data-vram-q]', vram).forEach(function (x) { x.classList.remove('is-on'); });
+        b.classList.add('is-on'); qMul = +b.getAttribute('data-vram-q'); calc();
+      });
+    });
+    calc();
+  }
+
+  /* [NX-104] XP pass */
+  var xp = $('[data-xpass]');
+  if (xp) {
+    var io = new IntersectionObserver(function (ens) {
+      ens.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        io.unobserve(xp);
+        var ring = $('.nx-xp-ring circle[data-dash]', xp);
+        if (ring) { var off = ring.getAttribute('data-dash'); ring.style.strokeDashoffset = off; }
+        var bar = $('.nx-xp-bar i', xp);
+        if (bar) bar.style.width = '72%';
+      });
+    }, { threshold: .4 });
+    io.observe(xp);
+    var claim = $('[data-xp-claim]', xp);
+    if (claim) claim.addEventListener('click', function () {
+      claim.disabled = true;
+      claim.innerHTML = '<svg width="15" height="15"><use href="#i-check"/></svg> ۱۲۰XP دریافت شد';
+      claim.style.opacity = '.7';
+      var b = $('.nx-xp-bar i', xp); if (b) b.style.width = '78%';
+    });
+  }
+
+  /* [NX-105] Drop countdown */
+  var drop = $('[data-drop]');
+  if (drop) {
+    var target = Date.now() + (9 * 864e5) + (14 * 36e5) + (23 * 6e4);
+    setInterval(function () {
+      var t = Math.max(0, target - Date.now());
+      var d = Math.floor(t / 864e5), h = Math.floor(t % 864e5 / 36e5), m = Math.floor(t % 36e5 / 6e4), s = Math.floor(t % 6e4 / 1e3);
+      var map = { d: d, h: h, m: m, s: s };
+      $$('[data-flip]', drop).forEach(function (el) {
+        var u = el.getAttribute('data-flip');
+        el.querySelector('b').textContent = fa(String(map[u]).length < 2 ? '0' + map[u] : map[u]);
+      });
+    }, 1000);
+  }
+
+  /* [NX-106] Streams viewers tick */
+  $$('[data-stream-viewers]').forEach(function (el) {
+    var n = 800 + Math.floor(Math.random() * 4200);
+    setInterval(function () {
+      n = Math.max(120, n + (Math.random() > .5 ? 1 : -1) * Math.ceil(Math.random() * 9));
+      el.textContent = fa(n.toLocaleString('en-US').replace(/,/g, ',')) ;
+      el.textContent = fa(n.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ',')) + ' بیننده';
+    }, 2600);
+  });
+
+  /* [NX-107] Serial check */
+  var serial = $('[data-serial]');
+  if (serial) {
+    var btn = $('[data-serial-btn]', serial), inp = $('input', serial), scan = $('.nx-serial-scan', serial), res = $('.nx-serial-result', serial);
+    function run() {
+      var v = (inp.value || '').trim().toUpperCase();
+      res.className = 'nx-serial-result';
+      scan.classList.add('on');
+      scan.querySelector('i').style.width = '0';
+      requestAnimationFrame(function () { scan.querySelector('i').style.width = '100%'; });
+      setTimeout(function () {
+        scan.classList.remove('on');
+        if (v.replace(/[^A-Z0-9]/g, '').length >= 8) {
+          res.className = 'nx-serial-result show';
+          res.innerHTML = '<b style="color:var(--green)"><svg width="16" height="16"><use href="#i-shield"/></svg> اصالت کد تأیید شد</b>' +
+            '<p>گارانتی رسمی نکسو تا <b style="color:var(--text)">۲۶ خرداد ۱۴۰۵</b> فعال است — پوشش کامل قطعه و کار. این کد قبلاً ثبت شده و متعلق به یک دستگاه است.</p>';
+        } else {
+          res.className = 'nx-serial-result show';
+          res.innerHTML = '<b style="color:var(--amber)"><svg width="16" height="16"><use href="#i-bell"/></svg> کد کامل نیست</b>' +
+            '<p>سریال گارانتی روی برچسب هولوگرام روی جعبه محصول، ۱۰ کاراکتر است. نمونه: NSU-X16-8F2K4</p>';
+        }
+      }, 1500);
+    }
+    btn.addEventListener('click', run);
+    inp.addEventListener('keydown', function (e) { if (e.key === 'Enter') run(); });
+  }
+});

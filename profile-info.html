@@ -136,18 +136,57 @@
   <div class="nx-container">
     <div class="nx-header-main">
 
+      <button class="nx-icon-btn nx-burger nx-hide" data-modal-open="nxMobileNav" aria-label="منو" style="display:none">
+        <svg width="20" height="20"><use href="#i-burger"/></svg>
+      </button>
+
       <a href="index.html" class="nx-logo" aria-label="نکسو">
         <img src="assets/img/logo.png" alt="لوگو نکسو" width="38" height="38" onerror="this.style.display='none'">
         <span><b>NEX<i>SU</i></b><small>گیمینگ | قطعات کامپیوتر</small></span>
       </a>
 
-      <button class="nx-icon-btn nx-burger nx-hide" data-modal-open="nxMobileNav" aria-label="منو" style="display:none">
-        <svg width="20" height="20"><use href="#i-burger"/></svg>
+      <button class="nx-search-trigger nx-hdesk" data-search-open aria-label="جستجو">
+        <svg width="17" height="17"><use href="#i-search"/></svg>
+        جستجوی محصول، برند یا قدرت گرافیک...
+        <span class="nx-kbd">/</span>
       </button>
 
-      <nav aria-label="ناوبری اصلی" style="flex:1;display:flex;justify-content:center">
-        <ul class="nx-nav">
-          <li><a href="category.html"><svg width="16" height="16"><use href="#i-grid"/></svg> دسته‌بندی‌ها</a></li>
+      <div class="nx-header-actions">
+        <button class="nx-icon-btn nx-hmob" data-search-open aria-label="جستجو"><svg width="19" height="19"><use href="#i-search"/></svg></button>
+        <span class="nx-hdesk" style="position:relative;display:inline-flex">
+          <button class="nx-icon-btn nx-theme-btn" data-theme-toggle aria-label="تغییر تم">
+            <svg class="i-moon" width="19" height="19"><use href="#i-moon"/></svg>
+            <svg class="i-sun" width="19" height="19"><use href="#i-sun"/></svg>
+          </button>
+        </span>
+        <span class="nx-hdesk" style="position:relative;display:inline-flex">
+          <button class="nx-icon-btn" data-accent-toggle aria-label="رنگ تم"><svg width="19" height="19"><use href="#i-palette"/></svg></button>
+          <div class="nx-accent-pop">
+            <b style="font-size:12.5px">رنگ‌بندی نئون</b>
+            <span class="text-muted" style="font-size:11px">انتخاب رنگ اصلی سایت</span>
+            <div class="nx-accent-row">
+              <button class="nx-accent-dot is-on" data-accent-dot="volt" aria-label="سبز ولت"></button>
+              <button class="nx-accent-dot" data-accent-dot="magenta" aria-label="صورتی"></button>
+              <button class="nx-accent-dot" data-accent-dot="cyan" aria-label="فیروزه‌ای"></button>
+              <button class="nx-accent-dot" data-accent-dot="amber" aria-label="کهربایی"></button>
+              <button class="nx-accent-dot" data-accent-dot="red" aria-label="قرمز"></button>
+            </div>
+          </div>
+        </span>
+        <button class="nx-icon-btn" data-drawer-open="nxCartDrawer" aria-label="سبد خرید">
+          <svg width="19" height="19"><use href="#i-cart"/></svg>
+          <span class="nx-dot-badge" data-cart-count style="display:none">۰</span>
+        </button>
+        <a href="auth.html" class="nx-btn nx-btn--primary nx-btn--sm nx-hdesk"><svg width="15" height="15"><use href="#i-user"/></svg> ورود / ثبت‌نام</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="nx-menubar">
+    <div class="nx-container nx-menubar-in">
+      <nav aria-label="منوی اصلی" style="min-width:0">
+        <ul class="nx-nav nx-menunav">
+          <li><a href="categories.html"><svg width="15" height="15"><use href="#i-grid"/></svg> همه دسته‌بندی‌ها</a></li>
           <li data-mega>
             <a href="category.html">سیستم گیمینگ <svg class="nx-caret" width="12" height="12"><use href="#i-chev-down"/></svg></a>
             <div class="nx-mega" role="menu">
@@ -196,49 +235,23 @@
                     <div><b>Phantom X16 رسید</b><span>با لید سه‌بعدی و اسکرول سینمایی</span></div>
                   </a>
                   <a href="amazing.html" class="nx-btn nx-btn--primary nx-btn--sm nx-btn--block"><svg width="14" height="14"><use href="#i-flame"/></svg> پیشنهاد شگفت‌انگیز</a>
+                  <a href="categories.html" class="nx-btn nx-btn--ghost nx-btn--sm nx-btn--block"><svg width="14" height="14"><use href="#i-grid"/></svg> همه دسته‌بندی‌ها</a>
                 </div>
               </div>
             </div>
           </li>
           <li><a href="category.html">قطعات</a></li>
+          <li><a href="amazing.html" class="nx-hot-link"><svg width="14" height="14"><use href="#i-flame"/></svg> شگفت‌انگیز</a></li>
           <li><a href="showcase.html" class="volt">فانتوم X16</a></li>
           <li><a href="blog.html">مجله نکسو</a></li>
           <li><a href="about.html">درباره ما</a></li>
+          <li><a href="contact.html">تماس با ما</a></li>
         </ul>
       </nav>
-
-      <button class="nx-search-trigger" data-search-open aria-label="جستجو">
-        <svg width="17" height="17"><use href="#i-search"/></svg>
-        جستجوی محصول، برند یا قدرت گرافیک...
-        <span class="nx-kbd">/</span>
-      </button>
-
-      <div class="nx-header-actions">
-        <button class="nx-icon-btn" data-search-open aria-label="جستجو"><svg width="19" height="19"><use href="#i-search"/></svg></button>
-        <button class="nx-icon-btn nx-theme-btn" data-theme-toggle aria-label="تغییر تم">
-          <svg class="i-moon" width="19" height="19"><use href="#i-moon"/></svg>
-          <svg class="i-sun" width="19" height="19"><use href="#i-sun"/></svg>
-        </button>
-        <span class="nx-hide-m" style="position:relative">
-          <button class="nx-icon-btn" data-accent-toggle aria-label="رنگ تم"><svg width="19" height="19"><use href="#i-palette"/></svg></button>
-          <div class="nx-accent-pop">
-            <b style="font-size:12.5px">رنگ‌بندی نئون</b>
-            <span class="text-muted" style="font-size:11px">انتخاب رنگ اصلی سایت</span>
-            <div class="nx-accent-row">
-              <button class="nx-accent-dot is-on" data-accent-dot="volt" aria-label="سبز ولت"></button>
-              <button class="nx-accent-dot" data-accent-dot="magenta" aria-label="صورتی"></button>
-              <button class="nx-accent-dot" data-accent-dot="cyan" aria-label="فیروزه‌ای"></button>
-              <button class="nx-accent-dot" data-accent-dot="amber" aria-label="کهربایی"></button>
-              <button class="nx-accent-dot" data-accent-dot="red" aria-label="قرمز"></button>
-            </div>
-          </div>
-        </span>
-        <button class="nx-icon-btn nx-hide-m" data-modal-open="nxMobileNav" style="display:none"><svg width="19" height="19"><use href="#i-burger"/></svg></button>
-        <button class="nx-icon-btn" data-drawer-open="nxCartDrawer" aria-label="سبد خرید">
-          <svg width="19" height="19"><use href="#i-cart"/></svg>
-          <span class="nx-dot-badge" data-cart-count style="display:none">۰</span>
-        </button>
-        <a href="auth.html" class="nx-btn nx-btn--primary nx-btn--sm nx-hide-m"><svg width="15" height="15"><use href="#i-user"/></svg> ورود / ثبت‌نام</a>
+      <div class="nx-menubar-side nx-hdesk">
+        <span class="nx-mono" style="letter-spacing:2px;font-size:10px;color:var(--muted)">POWER YOUR PLAY</span>
+        <i></i>
+        <a href="contact.html" style="display:inline-flex;align-items:center;gap:6px;font-family:var(--font);font-size:12px"><svg width="14" height="14" style="color:var(--volt)"><use href="#i-headset"/></svg> پشتیبانی: ۰۲۱-۹۱۰۰-۰۰۰۰</a>
       </div>
     </div>
   </div>
@@ -564,41 +577,61 @@
 <!-- (no extra overlay) -->
 
 <!-- Mobile nav -->
+<!-- [NX-027] Mobile nav -->
 <div class="nx-modal" id="nxMobileNav" role="dialog" aria-modal="true" aria-label="منوی موبایل">
-  <div class="nx-modal-panel" style="width:min(420px,100%)">
-    <div class="nx-modal-head">
-      <span class="nx-mono" style="letter-spacing:3px;color:var(--volt)">NEXSU MENU</span>
-      <button class="nx-icon-btn" data-overlay-close aria-label="بستن" style="width:38px;height:38px"><svg width="16" height="16"><use href="#i-x"/></svg></button>
+  <div class="nx-modal-panel nx-mnav-panel">
+    <div class="nx-mnav-hero">
+      <img src="assets/img/logo.png" alt="لوگو نکسو" width="42" height="42" onerror="this.style.display='none'">
+      <div><b>NEX<i>SU</i></b><small>گیمینگ | قطعات کامپیوتر</small></div>
+      <button class="nx-icon-btn" data-overlay-close aria-label="بستن" style="width:38px;height:38px;margin-inline-start:auto"><svg width="16" height="16"><use href="#i-x"/></svg></button>
     </div>
-    <div class="nx-modal-body">
-      <div class="nx-search-tags" style="margin-bottom:18px">
-        <a href="category.html" class="nx-chip is-on">دسته‌بندی‌ها</a>
-        <a href="amazing.html" class="nx-chip">شگفت‌انگیز</a>
-        <a href="showcase.html" class="nx-chip volt">فانتوم X16</a>
-        <a href="blog.html" class="nx-chip">مجله</a>
+    <div class="nx-modal-body nx-mnav-body">
+      <a href="auth.html" class="nx-btn nx-btn--primary nx-btn--block"><svg width="16" height="16"><use href="#i-user"/></svg> ورود / ثبت‌نام</a>
+      <nav class="nx-mnav-list" aria-label="منوی اصلی موبایل">
+        <a href="categories.html"><svg width="20" height="20"><use href="#i-grid"/></svg><span>همه دسته‌بندی‌ها</span><svg class="nx-mnav-chev" width="14" height="14"><use href="#i-chev-down"/></svg></a>
+        <a href="category.html"><svg width="20" height="20"><use href="#i-pc"/></svg><span>سیستم گیمینگ</span><svg class="nx-mnav-chev" width="14" height="14"><use href="#i-chev-down"/></svg></a>
+        <a href="category.html"><svg width="20" height="20"><use href="#i-monitor"/></svg><span>کارت گرافیک و قطعات</span><svg class="nx-mnav-chev" width="14" height="14"><use href="#i-chev-down"/></svg></a>
+        <a href="amazing.html" class="is-hot"><svg width="20" height="20"><use href="#i-flame"/></svg><span>شگفت‌انگیز</span><svg class="nx-mnav-chev" width="14" height="14"><use href="#i-chev-down"/></svg></a>
+        <a href="showcase.html" class="is-volt"><svg width="20" height="20"><use href="#i-zap"/></svg><span>فانتوم X16</span><svg class="nx-mnav-chev" width="14" height="14"><use href="#i-chev-down"/></svg></a>
+        <a href="blog.html"><svg width="20" height="20"><use href="#i-globe"/></svg><span>مجله نکسو</span><svg class="nx-mnav-chev" width="14" height="14"><use href="#i-chev-down"/></svg></a>
+        <a href="profile.html"><svg width="20" height="20"><use href="#i-user"/></svg><span>پنل کاربری</span><svg class="nx-mnav-chev" width="14" height="14"><use href="#i-chev-down"/></svg></a>
+        <a href="cart.html"><svg width="20" height="20"><use href="#i-cart"/></svg><span>سبد خرید</span><svg class="nx-mnav-chev" width="14" height="14"><use href="#i-chev-down"/></svg></a>
+      </nav>
+      <div class="nx-mnav-chips">
+        <a href="faq.html" class="nx-chip">پرسش‌های متداول</a>
+        <a href="contact.html" class="nx-chip">تماس با ما</a>
+        <a href="about.html" class="nx-chip">درباره ما</a>
+        <a href="terms.html" class="nx-chip">قوانین</a>
       </div>
-      <a href="category.html" class="nx-search-item"><svg width="18" height="18" style="color:var(--volt)"><use href="#i-pc"/></svg><div><b>سیستم گیمینگ</b><span>آماده و سفارشی</span></div></a>
-      <a href="category.html" class="nx-search-item"><svg width="18" height="18" style="color:var(--cyan)"><use href="#i-monitor"/></svg><div><b>کارت گرافیک</b><span>RTX و RX</span></div></a>
-      <a href="category.html" class="nx-search-item"><svg width="18" height="18" style="color:var(--magenta)"><use href="#i-keyboard"/></svg><div><b>لوازم جانبی</b><span>کیبورد، ماوس، هدست</span></div></a>
-      <a href="profile.html" class="nx-search-item"><svg width="18" height="18" style="color:var(--amber)"><use href="#i-user"/></svg><div><b>پنل کاربری</b><span>سفارش‌ها، کیف پول</span></div></a>
-      <a href="auth.html" class="nx-btn nx-btn--primary nx-btn--block mt16"><svg width="16" height="16"><use href="#i-user"/></svg> ورود / ثبت‌نام</a>
+      <div class="nx-mnav-foot">
+        <button class="nx-icon-btn nx-theme-btn" data-theme-toggle aria-label="تغییر تم">
+          <svg class="i-moon" width="18" height="18"><use href="#i-moon"/></svg>
+          <svg class="i-sun" width="18" height="18"><use href="#i-sun"/></svg>
+        </button>
+        <div class="nx-accent-row" style="margin:0">
+          <button class="nx-accent-dot is-on" data-accent-dot="volt" aria-label="سبز ولت"></button>
+          <button class="nx-accent-dot" data-accent-dot="magenta" aria-label="صورتی"></button>
+          <button class="nx-accent-dot" data-accent-dot="cyan" aria-label="فیروزه‌ای"></button>
+          <button class="nx-accent-dot" data-accent-dot="amber" aria-label="کهربایی"></button>
+          <button class="nx-accent-dot" data-accent-dot="red" aria-label="قرمز"></button>
+        </div>
+        <span class="nx-mono" style="letter-spacing:2px;font-size:10px;color:var(--muted)">POWER YOUR PLAY</span>
+      </div>
     </div>
   </div>
 </div>
 
-<!-- Mobile bottom nav -->
+<!-- [NX-030] Mobile bottom nav -->
 <nav class="nx-bnav" aria-label="ناوبری موبایل">
   <ul>
     <li><a href="index.html"><svg><use href="#i-pc"/></svg>خانه</a></li>
-    <li><a href="category.html"><svg><use href="#i-grid"/></svg>دسته‌ها</a></li>
+    <li><a href="categories.html"><svg><use href="#i-grid"/></svg>دسته‌ها</a></li>
     <li><a href="amazing.html" class="nx-bnav-cta"><i><svg width="20" height="20"><use href="#i-flame"/></svg></i>شگفت‌انگیز</a></li>
     <li><button data-search-open><svg><use href="#i-search"/></svg>جستجو</button></li>
     <li><a href="cart.html" style="position:relative"><svg><use href="#i-cart"/></svg>سبد<span class="nx-dot-badge" data-cart-count style="display:none">۰</span></a></li>
     <li><a href="profile.html" class="is-active"><svg><use href="#i-user"/></svg>پنل</a></li>
   </ul>
 </nav>
-
-
 
 <script src="assets/js/main.js"></script>
 
