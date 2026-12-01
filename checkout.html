@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script>try{var t=localStorage.getItem("nx-theme");if(t)document.documentElement.setAttribute("data-theme",t);var a=localStorage.getItem("nx-accent");if(a)document.documentElement.setAttribute("data-accent",a);}catch(e){}</script>
+<title>تسویه حساب | نکسو — انتخاب زمان ارسال و روش پرداخت</title>
+<meta name="description" content="تسویه حساب سفارش نکسو؛ انتخاب بازه زمانی ارسال، تایید گیرنده و انتخاب روش پرداخت آنلاین، کیف پول، پرداخت در محل یا اقساطی با درگاه امن بانکی.">
+<meta name="keywords" content="تسویه حساب, پرداخت سفارش, زمان ارسال, پرداخت آنلاین, کیف پول نکسو, پرداخت اقساطی">
+<link rel="canonical" href="https://shop.weblak.ir/nexsu/checkout.html">
+<meta name="robots" content="noindex, follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NEXSU | نکسو">
+<meta property="og:locale" content="fa_IR">
+<meta property="og:title" content="تسویه حساب | نکسو">
+<meta property="og:description" content="انتخاب زمان ارسال و روش پرداخت سفارش با درگاه امن بانکی.">
+<meta property="og:url" content="https://shop.weblak.ir/nexsu/checkout.html">
+<meta property="og:image" content="https://shop.weblak.ir/nexsu/assets/img/gpu.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="تسویه حساب | نکسو">
+<meta name="twitter:description" content="زمان ارسال را انتخاب کن و با پرداخت امن سفارش را نهایی کن.">
+<meta name="twitter:image" content="https://shop.weblak.ir/nexsu/assets/img/gpu.jpg">
+<meta name="theme-color" content="#05070c">
+<link rel="icon" href="assets/img/logo.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="assets/css/style.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebPage","name":"تسویه حساب نکسو","url":"https://shop.weblak.ir/nexsu/checkout.html","inLanguage":"fa-IR"}
+</script>
+<style>
+/* ---------- Checkout page (inline, page-scoped) ---------- */
+body.nx-checkout-page{background:radial-gradient(1200px 500px at 80% -10%,rgba(200,255,46,.06),transparent 60%),var(--bg)}
+.nx-co-head{position:sticky;top:0;z-index:90;background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--line);padding:12px 0}
+.nx-co-head-in{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.nx-co-chip{display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border:1px solid var(--line);border-radius:12px;font-size:12px;font-weight:700;color:var(--text-2);background:var(--surface-2)}
+.nx-co-chip small{color:var(--muted);font-weight:400}
+.nx-co-chip--secure{color:var(--volt);border-color:rgba(200,255,46,.3);background:var(--volt-dim)}
+.nx-co-steps{display:flex;align-items:center;justify-content:center;gap:10px;padding:30px 0 8px;flex-wrap:wrap}
+.nx-step{display:flex;flex-direction:column;align-items:center;gap:8px;min-width:88px}
+.nx-step-dot{width:40px;height:40px;border-radius:99px;display:grid;place-items:center;font-weight:800;font-size:13.5px;background:var(--surface-2);border:1px solid var(--line-2);color:var(--text-2);transition:.25s}
+.nx-step b{font-size:12px;color:var(--muted);font-weight:700}
+.nx-step.is-done .nx-step-dot{background:var(--volt-dim);border-color:var(--volt);color:var(--volt)}
+.nx-step.is-done b{color:var(--text-2)}
+.nx-step.is-active .nx-step-dot{background:var(--volt);border-color:var(--volt);color:var(--volt-ink);box-shadow:var(--shadow-volt)}
+.nx-step.is-active b{color:var(--text)}
+.nx-step-line{width:62px;height:2px;background:var(--line-2);border-radius:99px;margin-bottom:24px}
+.nx-step-line.is-done{background:var(--volt)}
+.nx-co-grid{display:grid;grid-template-columns:1fr 348px;gap:24px;align-items:start;margin-top:22px}
+.nx-co-side{position:sticky;top:84px;display:flex;flex-direction:column;gap:14px}
+.nx-step-card .nx-step-head{display:flex;align-items:center;gap:12px}
+.nx-step-num{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;font-weight:800;font-size:13px;flex-shrink:0;background:var(--surface-2);border:1px solid var(--line-2);color:var(--text-2)}
+.nx-step-card.is-done .nx-step-num{background:var(--volt-dim);border-color:var(--volt);color:var(--volt)}
+.nx-step-card.is-active .nx-step-num{background:var(--volt);border-color:var(--volt);color:var(--volt-ink);box-shadow:var(--shadow-volt)}
+.nx-step-card.is-active{border-color:rgba(200,255,46,.35)}
+.nx-step-title{font-weight:800;font-size:15px}
+.nx-step-title small{display:block;font-size:11.5px;color:var(--muted);font-weight:400;margin-top:3px}
+.nx-step-card.is-done .nx-step-body{opacity:.75}
+.nx-slot-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.nx-slot{border:1px solid var(--line);border-radius:14px;padding:13px 14px;background:var(--surface-2);cursor:pointer;display:flex;flex-direction:column;gap:5px;transition:.2s;text-align:start;font-family:var(--font)}
+.nx-slot:hover{border-color:var(--line-2)}
+.nx-slot b{font-size:13px;color:var(--text)}
+.nx-slot span{font-size:11px;color:var(--muted)}
+.nx-slot .nx-slot-cost{color:var(--volt);font-weight:800;font-size:12px;font-family:var(--font-display)}
+.nx-slot.is-on{border-color:var(--volt);background:var(--volt-dim);box-shadow:0 0 0 1px var(--volt)}
+.nx-slot.is-on span{color:var(--text-2)}
+.nx-pay-row{display:flex;align-items:center;gap:14px;border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:var(--surface-2);cursor:pointer;transition:.2s;width:100%;text-align:start;font-family:var(--font)}
+.nx-pay-row:hover{border-color:var(--line-2)}
+.nx-pay-row.is-on{border-color:var(--volt);background:var(--volt-dim)}
+.nx-pay-ico{width:44px;height:44px;border-radius:12px;background:var(--surface-3);display:grid;place-items:center;flex-shrink:0;color:var(--text-2)}
+.nx-pay-row.is-on .nx-pay-ico{color:var(--volt);background:var(--volt-dim);border:1px solid rgba(200,255,46,.3)}
+.nx-pay-row b{font-size:13.5px;display:block}
+.nx-pay-row small{font-size:11px;color:var(--muted);display:block;margin-top:3px}
+.nx-pay-row .nx-balance{margin-inline-start:12px;font-size:11px;padding:4px 10px;border-radius:8px;background:var(--surface-3);color:var(--volt);font-weight:700;white-space:nowrap}
+.nx-radio{width:20px;height:20px;border-radius:99px;border:2px solid var(--line-2);margin-inline-start:auto;flex-shrink:0;position:relative;transition:.2s}
+.nx-pay-row.is-on .nx-radio{border-color:var(--volt)}
+.nx-pay-row.is-on .nx-radio::after{content:"";position:absolute;inset:3px;background:var(--volt);border-radius:99px}
+.nx-co-item{display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px dashed var(--line)}
+.nx-co-item:last-child{border-bottom:0}
+.nx-co-item img{width:52px;height:52px;border-radius:10px;object-fit:cover;background:var(--bg-2);flex-shrink:0}
+.nx-co-item .nx-co-item-t{flex:1;min-width:0}
+.nx-co-item b{font-size:12.5px;display:block;line-height:1.7}
+.nx-co-item span{font-size:11px;color:var(--muted)}
+.nx-co-item .nx-num{font-size:12.5px;white-space:nowrap;color:var(--text)}
+.nx-fact-row{display:flex;align-items:center;justify-content:space-between;padding:10px 0;font-size:13px;border-bottom:1px dashed var(--line)}
+.nx-fact-row:last-of-type{border-bottom:0}
+.nx-fact-row b{font-family:var(--font-display);font-size:14px}
+.nx-discount-row{display:flex;gap:8px}
+.nx-discount-row .nx-input{flex:1;min-height:44px}
+.mt20{margin-top:20px}
+@media(max-width:980px){.nx-co-grid{grid-template-columns:1fr}.nx-co-side{position:static}.nx-slot-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:480px){.nx-slot-grid{grid-template-columns:1fr 1fr}.nx-step-line{width:34px}}
+</style>
+</head>
+<body class="nx-checkout-page">
+
+<svg style="display:none" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></symbol>
+  <symbol id="i-cart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1.6"/><circle cx="19" cy="21" r="1.6"/><path d="M2.5 3h3l2.6 12.5a2 2 0 0 0 2 1.5h9.7a2 2 0 0 0 2-1.6L23 6H6"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></symbol>
+  <symbol id="i-zap" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></symbol>
+  <symbol id="i-cpu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M1 9h3M1 15h3M20 9h3M20 15h3"/></symbol>
+  <symbol id="i-monitor" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></symbol>
+  <symbol id="i-truck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 17h4V5H2v12h3m5 0h4m-4 0 0-4m8 4h1a2 2 0 0 0 2-2v-3.3a2 2 0 0 0-.6-1.4L19 8h-5v9"/><circle cx="7.5" cy="17.5" r="2"/><circle cx="17.5" cy="17.5" r="2"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></symbol>
+  <symbol id="i-chev-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+  <symbol id="i-gift" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12v10H4V12M2 7h20v5H2zM12 22V7M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7zM12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></symbol>
+  <symbol id="i-wallet" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"/><path d="M3 5v14a2 2 0 0 0 2 2h16v-5"/><path d="M18 12a2 2 0 0 0 0 4h4v-4Z"/></symbol>
+  <symbol id="i-box" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5M12 22V12"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="10" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
+  <symbol id="i-percent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 5 5 19"/><circle cx="6.5" cy="6.5" r="2.5"/><circle cx="17.5" cy="17.5" r="2.5"/></symbol>
+  <symbol id="i-tag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2H2v10l9.29 9.29a1 1 0 0 0 1.42 0l8.58-8.58a1 1 0 0 0 0-1.42L12 2z"/><circle cx="7" cy="7" r="1.5"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+</svg>
+
+<div class="nx-noise" aria-hidden="true"></div>
+
+<a href="#main" class="nx-sr">رفتن به محتوای اصلی</a>
+
+<!-- Checkout header (standalone — no site chrome) -->
+<header class="nx-co-head">
+  <div class="nx-container nx-co-head-in">
+    <a href="index.html" class="nx-logo" aria-label="نکسو">
+      <img src="assets/img/logo.png" alt="لوگو نکسو" width="38" height="38" onerror="this.style.display='none'">
+      <span><b>NEX<i>SU</i></b><small>نکسو | تکمیل سفارش</small></span>
+    </a>
+    <div class="flex aic g12" style="flex-wrap:wrap">
+      <span class="nx-co-chip">
+        <svg width="15" height="15" style="color:var(--volt)"><use href="#i-phone"/></svg>
+        ۰۲۱-۹۱۰۰۰۰۰۰ <small>پشتیبانی ۲۴ ساعته</small>
+      </span>
+      <span class="nx-co-chip nx-co-chip--secure">
+        <svg width="15" height="15"><use href="#i-lock"/></svg>
+        پرداخت امن
+      </span>
+    </div>
+  </div>
+</header>
+
+<main id="main" style="position:relative;z-index:2;padding-bottom:56px">
+  <div class="nx-container">
+
+    <!-- Steps indicator -->
+    <div class="nx-co-steps" aria-label="مراحل تسویه حساب">
+      <div class="nx-step is-done">
+        <span class="nx-step-dot"><svg width="17" height="17"><use href="#i-check"/></svg></span>
+        <b>نشانی</b>
+      </div>
+      <span class="nx-step-line is-done"></span>
+      <div class="nx-step is-active">
+        <span class="nx-step-dot">۲</span>
+        <b>زمان ارسال</b>
+      </div>
+      <span class="nx-step-line"></span>
+      <div class="nx-step is-wait">
+        <span class="nx-step-dot">۳</span>
+        <b>پرداخت</b>
+      </div>
+    </div>
+
+    <div class="nx-co-grid">
+
+      <!-- Form column -->
+      <div style="display:flex;flex-direction:column;gap:16px">
+
+        <!-- Step 1 (done, collapsed) -->
+        <section class="nx-card nx-card-pad nx-step-card is-done" aria-label="مرحله نشانی">
+          <div class="nx-step-head">
+            <span class="nx-step-num"><svg width="16" height="16"><use href="#i-check"/></svg></span>
+            <div style="flex:1">
+              <b class="nx-step-title">نشانی تحویل سفارش</b>
+              <small class="text-muted">مرحله اول — تکمیل شده</small>
+            </div>
+            <button type="button" class="nx-btn nx-btn--ghost nx-btn--sm" onclick="nxToast('ویرایش نشانی','info','در نسخه دمو غیرفعال است')">ویرایش</button>
+          </div>
+          <div class="nx-step-body flex aic g12 mt16" style="flex-wrap:wrap">
+            <span class="nx-co-chip"><svg width="15" height="15" style="color:var(--volt)"><use href="#i-pin"/></svg> تهران، سعادت‌آباد، خیابان کاج، پلاک ۱۲، واحد ۴</span>
+            <span class="nx-co-chip"><svg width="15" height="15" style="color:var(--cyan)"><use href="#i-box"/></svg> کد پستی: ۱۹۸۵۷۳۴۵۶۱</span>
+          </div>
+        </section>
+
+        <!-- Step 2 (active) -->
+        <section class="nx-card nx-card-pad nx-step-card is-active" aria-label="مرحله زمان ارسال">
+          <div class="nx-step-head">
+            <span class="nx-step-num">۲</span>
+            <div style="flex:1">
+              <b class="nx-step-title">زمان ارسال را انتخاب کن</b>
+              <small class="text-muted">بازه تحویل دلخواه خود را مشخص کن</small>
+            </div>
+            <span class="nx-co-chip"><svg width="15" height="15" style="color:var(--volt)"><use href="#i-truck"/></svg> ارسال به تهران</span>
+          </div>
+
+          <div class="nx-slot-grid mt20" role="radiogroup" aria-label="بازه‌های زمانی ارسال">
+            <button type="button" class="nx-slot is-on" data-slot>
+              <b>امروز ۱۸–۲۱</b>
+              <span>ارسال اکسپرس نکسو</span>
+              <span class="nx-slot-cost">رایگان</span>
+            </button>
+            <button type="button" class="nx-slot" data-slot>
+              <b>امروز ۲۱–۲۴</b>
+              <span>ارسال شبانه</span>
+              <span class="nx-slot-cost">۴۵٬۰۰۰ تومان</span>
+            </button>
+            <button type="button" class="nx-slot" data-slot>
+              <b>فردا ۹–۱۲</b>
+              <span>ارسال عادی</span>
+              <span class="nx-slot-cost">رایگان</span>
+            </button>
+            <button type="button" class="nx-slot" data-slot>
+              <b>فردا ۱۲–۱۶</b>
+              <span>ارسال عادی</span>
+              <span class="nx-slot-cost">رایگان</span>
+            </button>
+            <button type="button" class="nx-slot" data-slot>
+              <b>فردا ۱۶–۲۰</b>
+              <span>ارسال اکسپرس نکسو</span>
+              <span class="nx-slot-cost">۴۵٬۰۰۰ تومان</span>
+            </button>
+            <button type="button" class="nx-slot" data-slot>
+              <b>شنبه ۹–۱۲</b>
+              <span>ارسال عادی</span>
+              <span class="nx-slot-cost">رایگان</span>
+            </button>
+          </div>
+
+          <div class="mt20" style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
+            <div class="nx-field">
+              <label for="nxReceiver" style="font-size:12.5px;font-weight:700;color:var(--text-2)">نام و نام خانوادگی گیرنده</label>
+              <input type="text" id="nxReceiver" class="nx-input" value="امیر کاظمی" placeholder="نام گیرنده">
+            </div>
+            <div class="nx-field">
+              <label for="nxReceiverPhone" style="font-size:12.5px;font-weight:700;color:var(--text-2)">شماره تماس گیرنده</label>
+              <input type="tel" id="nxReceiverPhone" class="nx-input" value="۰۹۱۹۰۴۷۸۴۵۱" placeholder="۰۹۱۲۳۴۵۶۷۸۹" dir="rtl">
+            </div>
+          </div>
+        </section>
+
+        <!-- Step 3 -->
+        <section class="nx-card nx-card-pad nx-step-card" aria-label="مرحله پرداخت">
+          <div class="nx-step-head">
+            <span class="nx-step-num">۳</span>
+            <div style="flex:1">
+              <b class="nx-step-title">روش پرداخت</b>
+              <small class="text-muted">یک روش پرداخت را انتخاب کن</small>
+            </div>
+          </div>
+
+          <div class="mt20" role="radiogroup" aria-label="روش‌های پرداخت">
+            <button type="button" class="nx-pay-row is-on" data-pay>
+              <span class="nx-pay-ico"><svg width="20" height="20"><use href="#i-shield"/></svg></span>
+              <span style="flex:1">
+                <b>پرداخت آنلاین</b>
+                <small>درگاه امن بانکی شاپرک — همه کارت‌های شتاب</small>
+              </span>
+              <span class="nx-radio" aria-hidden="true"></span>
+            </button>
+            <button type="button" class="nx-pay-row" data-pay>
+              <span class="nx-pay-ico"><svg width="20" height="20"><use href="#i-wallet"/></svg></span>
+              <span style="flex:1">
+                <b>کیف پول نکسو</b>
+                <small>موجودی قابل استفاده برای این سفارش</small>
+              </span>
+              <span class="nx-balance nx-num">موجودی: ۸٬۵۰۰٬۰۰۰ تومان</span>
+              <span class="nx-radio" aria-hidden="true"></span>
+            </button>
+            <button type="button" class="nx-pay-row" data-pay>
+              <span class="nx-pay-ico"><svg width="20" height="20"><use href="#i-truck"/></svg></span>
+              <span style="flex:1">
+                <b>پرداخت در محل</b>
+                <small>نقدی یا کارتخوان سیار هنگام تحویل مرسوله</small>
+              </span>
+              <span class="nx-radio" aria-hidden="true"></span>
+            </button>
+            <button type="button" class="nx-pay-row" data-pay>
+              <span class="nx-pay-ico"><svg width="20" height="20"><use href="#i-percent"/></svg></span>
+              <span style="flex:1">
+                <b>پرداخت اقساطی ۱۲ ماهه</b>
+                <small>تا ۳۰۰ میلیون تومان اعتبار — کارمزد از ۲ درصد</small>
+              </span>
+              <span class="nx-radio" aria-hidden="true"></span>
+            </button>
+          </div>
+
+          <form class="nx-discount-row mt20" onsubmit="return nxApplyCoupon(event)">
+            <input type="text" class="nx-input" id="nxCoupon" placeholder="کد تخفیف (اختیاری)" aria-label="کد تخفیف">
+            <button type="submit" class="nx-btn nx-btn--dark"><svg width="15" height="15"><use href="#i-tag"/></svg> ثبت کد</button>
+          </form>
+
+          <button type="button" class="nx-btn nx-btn--primary nx-btn--lg nx-btn--block mt16" onclick="nxToast('زمان ارسال و روش پرداخت تأیید شد','ok','سفارش آماده پرداخت نهایی است')">
+            <svg width="18" height="18"><use href="#i-check"/></svg> تأیید و ادامه
+          </button>
+        </section>
+      </div>
+
+      <!-- Sidebar summary -->
+      <aside class="nx-co-side" aria-label="خلاصه سفارش">
+        <div class="nx-card nx-card-pad">
+          <b style="font-size:15px;display:flex;align-items:center;gap:8px"><svg width="17" height="17" style="color:var(--volt)"><use href="#i-box"/></svg> سفارش شما <span class="nx-badge nx-badge--volt">۴ کالا</span></b>
+
+          <div class="mt12">
+            <div class="nx-co-item">
+              <img src="assets/img/gpu.jpg" alt="کارت گرافیک RTX 5080" loading="lazy">
+              <div class="nx-co-item-t"><b>کارت گرافیک GTX Phantom RTX 5080 Gaming OC</b><span>۱ عدد</span></div>
+              <b class="nx-num">۷۴٬۳۰۰٬۰۰۰</b>
+            </div>
+            <div class="nx-co-item">
+              <img src="assets/img/laptop.jpg" alt="لپ‌تاپ Phantom X16" loading="lazy">
+              <div class="nx-co-item-t"><b>لپ‌تاپ گیمینگ Phantom X16</b><span>۱ عدد</span></div>
+              <b class="nx-num">۱۲۴٬۹۰۰٬۰۰۰</b>
+            </div>
+            <div class="nx-co-item">
+              <img src="assets/img/peripherals.jpg" alt="پکیج لوازم جانبی" loading="lazy">
+              <div class="nx-co-item-t"><b>پکیج لوازم جانبی گیمینگ</b><span>۱ عدد</span></div>
+              <b class="nx-num">۱۴٬۲۰۰٬۰۰۰</b>
+            </div>
+            <div class="nx-co-item">
+              <img src="assets/img/monitor.jpg" alt="مانیتور UltraGear 240Hz" loading="lazy">
+              <div class="nx-co-item-t"><b>مانیتور UltraGear 240Hz</b><span>۱ عدد</span></div>
+              <b class="nx-num">۳۲٬۴۰۰٬۰۰۰</b>
+            </div>
+          </div>
+
+          <div class="mt16">
+            <div class="nx-fact-row"><span class="text-2">قیمت کالاها (۴)</span><b class="nx-num">۲۴۵٬۸۰۰٬۰۰۰</b></div>
+            <div class="nx-fact-row"><span class="text-2">تخفیف محصولات</span><b class="nx-num magenta">۲۱٬۹۰۰٬۰۰۰</b></div>
+            <div class="nx-fact-row"><span class="text-2">بسته‌بندی هدیه <svg width="13" height="13" style="color:var(--magenta);vertical-align:middle"><use href="#i-gift"/></svg></span><b class="volt" style="font-size:12.5px">رایگان</b></div>
+            <div class="nx-fact-row"><span class="text-2">جمع سبد خرید</span><b class="nx-num">۲۲۳٬۹۰۰٬۰۰۰</b></div>
+          </div>
+
+          <div class="flex aic jbc mt16" style="padding-top:14px;border-top:1px solid var(--line-2)">
+            <span style="font-size:13px;font-weight:700">مبلغ نهایی</span>
+            <span class="nx-num volt" style="font-size:24px;font-weight:800">۲۲۳٬۹۰۰٬۰۰۰<small class="text-muted" style="font-size:11px;font-family:var(--font);font-weight:400;margin-inline-start:4px">تومان</small></span>
+          </div>
+        </div>
+
+        <div class="nx-card nx-card-pad">
+          <a href="payment-success.html" class="nx-btn nx-btn--primary nx-btn--lg nx-btn--block" style="font-size:15px">
+            <svg width="18" height="18"><use href="#i-zap"/></svg> پرداخت ۲۲۳٬۹۰۰٬۰۰۰ تومان
+          </a>
+          <p class="flex aic g8 text-muted mt12" style="font-size:11px;justify-content:center;text-align:center;line-height:1.9">
+            <svg width="14" height="14" style="color:var(--cyan);flex-shrink:0"><use href="#i-lock"/></svg>
+            اتصال امن SSL — پرداخت از طریق درگاه رسمی شاپرک؛ اطلاعات کارت شما ذخیره نمی‌شود.
+          </p>
+        </div>
+      </aside>
+    </div>
+  </div>
+</main>
+
+<script>
+/* ---------- Checkout inline logic ---------- */
+function nxApplyCoupon(e){
+  e.preventDefault();
+  var inp = document.getElementById('nxCoupon');
+  var code = (inp && inp.value ? inp.value : 'NEXSU25').toUpperCase();
+  window.nxToast('کد تخفیف ' + code + ' اعمال شد', 'ok', '۲۱٬۹۰۰٬۰۰۰ تومان تخفیف فعال شد');
+  return false;
+}
+(function(){
+  function group(sel, attr){
+    var items = document.querySelectorAll('[' + attr + ']');
+    items.forEach(function(it){
+      it.addEventListener('click', function(){
+        items.forEach(function(x){ x.classList.remove('is-on'); });
+        it.classList.add('is-on');
+      });
+    });
+  }
+  group('.nx-slot', 'data-slot');
+  group('.nx-pay-row', 'data-pay');
+})();
+</script>
+<script src="assets/js/main.js"></script>
+</body>
+</html>

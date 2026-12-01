@@ -1,0 +1,15 @@
+User-agent: *
+Allow: /
+Disallow: /checkout.html
+Disallow: /cart.html
+Disallow: /invoice.html
+Disallow: /profile
+Disallow: /auth.html
+Disallow: /payment-success.html
+Disallow: /payment-failed.html
+Disallow: /404.html
+Disallow: /500.html
+Disallow: /403.html
+Disallow: /503.html
+
+Sitemap: https://shop.weblak.ir/nexsu/sitemap.xml
