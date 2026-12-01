@@ -483,6 +483,10 @@
     var curQ = 'high';
     var data = { gpu1: [240, 165, 144, 112, 86], gpu2: [300, 210, 178, 140, 108], gpu3: [380, 290, 240, 190, 150] };
     var curGpu = 'gpu2';
+    /* RTL-aware measurement: thumb/fill are anchored to the inline-start (right in RTL),
+       so the value axis must follow the same edge or dragging feels mirrored */
+    var rtlDir = (document.documentElement.getAttribute('dir') || '').toLowerCase() === 'rtl' ||
+                 (getComputedStyle(document.documentElement).direction === 'rtl');
     function render(v) {
       v = Math.max(0, Math.min(100, v));
       fill.style.width = v + '%';
@@ -494,7 +498,8 @@
     }
     function fromEvent(e) {
       var r = slider.getBoundingClientRect();
-      var x = (e.touches ? e.touches[0].clientX : e.clientX) - r.left;
+      var cx = (e.touches ? e.touches[0].clientX : e.clientX);
+      var x = rtlDir ? (r.right - cx) : (cx - r.left);
       render((x / r.width) * 100);
     }
     var down = false;
@@ -552,9 +557,13 @@
   /* ---------------- Ray-tracing compare ---------------- */
   (function () {
     var cmp = $('.nx-rt-compare'); if (!cmp) return;
+    /* RTL-aware: in RTL the handle is anchored to the right edge (inset-inline-start),
+       so progress must be measured from the right edge — otherwise dragging feels inverted */
+    var isRTL = (document.documentElement.getAttribute('dir') || '').toLowerCase() === 'rtl' ||
+                (getComputedStyle(document.documentElement).direction === 'rtl');
     function set(x) {
       var r = cmp.getBoundingClientRect();
-      var v = ((x - r.left) / r.width) * 100;
+      var v = (isRTL ? (r.right - x) : (x - r.left)) / r.width * 100;
       v = Math.max(6, Math.min(94, v));
       cmp.style.setProperty('--rt', v + '%');
     }
@@ -759,14 +768,20 @@ document.addEventListener('DOMContentLoaded', function () {
       '90': [112, 110, 108, 109, 106, 104, 105, 103, 101, 102, 99, 100, 97, 98, 96, 97, 95, 96, 94, 95, 93, 94, 92, 93, 91, 92, 90, 91, 89, 90]
     };
     var lbl = { '7': 'هفته گذشته', '30': 'ماه گذشته', '90': 'سه ماه' };
+    /* RTL: time flows right-to-left like the rest of the page */
+    var pulseRTL = (document.documentElement.getAttribute('dir') || '').toLowerCase() === 'rtl' ||
+                   (getComputedStyle(document.documentElement).direction === 'rtl');
+    var cur = { d: DATA['30'], pts: [], w: 560, h: 150 };
     function draw(range) {
       var d = DATA[range];
       var w = 560, h = 150, min = Math.min.apply(null, d), max = Math.max.apply(null, d), pad = 8;
       var pts = d.map(function (v, i) {
-        var x = pad + (w - pad * 2) * (i / (d.length - 1));
+        var t = i / (d.length - 1);
+        var x = pad + (w - pad * 2) * (pulseRTL ? (1 - t) : t);
         var y = pad + (h - pad * 2) * (1 - (v - min) / (max - min || 1));
         return [x, y];
       });
+      cur = { d: d, pts: pts, w: w, h: h };
       var line = pts.map(function (p) { return p[0].toFixed(1) + ',' + p[1].toFixed(1); }).join(' ');
       var svg = $('.nx-pulse-svg', pulse);
       svg.innerHTML =
@@ -774,15 +789,6 @@ document.addEventListener('DOMContentLoaded', function () {
         '<polygon points="' + pad + ',' + (h - pad) + ' ' + line + ' ' + (w - pad) + ',' + (h - pad) + '" style="fill:url(#ppg)"/>' +
         '<polyline points="' + line + '" style="fill:none;stroke:var(--volt);stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round"/>';
       svg.setAttribute('viewBox', '0 0 ' + w + ' ' + h);
-      var dot = $('.nx-pulse-dot', pulse), tip = $('.nx-pulse-tip', pulse);
-      svg.addEventListener('mousemove', function (e) {
-        var r = svg.getBoundingClientRect();
-        var rel = (e.clientX - r.left) / r.width;
-        var i = Math.max(0, Math.min(d.length - 1, Math.round(rel * (d.length - 1))));
-        dot.style.left = (pts[i][0] / w * 100) + '%';
-        dot.style.top = (pts[i][1] / h * 100) + '%';
-        tip.textContent = 'روز ' + fa(i + 1) + ' — ' + money(String(d[i])) + ' میلیون';
-      });
       $$('[data-pulse-range]', pulse).forEach(function (b) { b.classList.toggle('is-on', b.getAttribute('data-pulse-range') === range); });
       $('.nx-pulse-sub', pulse).textContent = lbl[range];
       var delta = ((d[d.length - 1] - d[0]) / d[0] * 100);
@@ -790,6 +796,20 @@ document.addEventListener('DOMContentLoaded', function () {
       el.className = 'nx-pulse-delta ' + (delta <= 0 ? 'down' : 'up');
       el.textContent = (delta <= 0 ? '▼ ' : '▲ ') + fa(Math.abs(delta).toFixed(1)) + '٪ در ' + lbl[range];
     }
+    (function () {
+      var svg = $('.nx-pulse-svg', pulse);
+      var dot = $('.nx-pulse-dot', pulse), tip = $('.nx-pulse-tip', pulse);
+      if (!svg || !dot) return;
+      svg.addEventListener('mousemove', function (e) {
+        var r = svg.getBoundingClientRect();
+        var rel = pulseRTL ? (r.right - e.clientX) / r.width : (e.clientX - r.left) / r.width;
+        var d = cur.d, pts = cur.pts;
+        var i = Math.max(0, Math.min(d.length - 1, Math.round(rel * (d.length - 1))));
+        dot.style.left = (pts[i][0] / cur.w * 100) + '%';
+        dot.style.top = (pts[i][1] / cur.h * 100) + '%';
+        tip.textContent = 'روز ' + fa(i + 1) + ' — ' + money(String(d[i])) + ' میلیون';
+      });
+    })();
     $$('[data-pulse-range]', pulse).forEach(function (b) {
       b.addEventListener('click', function () { draw(b.getAttribute('data-pulse-range')); });
     });

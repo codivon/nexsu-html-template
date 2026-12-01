@@ -77,7 +77,7 @@
 | NX-027 | مودال منوی موبایل | Mobile Nav Modal | منوی دسکتاپ‌ناپذیر به شکل مودال با میان‌برهای دسته‌ها | `#nxMobileNav`, `.nx-modal`, `data-modal-open` |
 | NX-028 | منبع توست خرید زنده | Live Toast Source | چهار آیتم مخفی که هر ۹ ثانیه به توست «خرید زنده» تبدیل می‌شوند | `[data-live-toast-src]`, `[data-live-item]`, `.nx-live-toast` |
 | NX-029 | دکمه‌های شناور | Floating Buttons | بازگشت به بالا (اسکرول نرم) + دکمه پشتیبانی | `.nx-fab-wrap`, `.nx-fab--top` |
-| NX-030 | ناوبری پایین موبایل | Mobile Bottom Nav | نوار شش‌تایی اپ‌مانند با CTA شگفت‌انگیز و بج سبد | `.nx-bnav`, `.nx-bnav-cta`, `.nx-dot-badge` |
+| NX-030 | ناوبری پایین موبایل | Mobile Bottom Nav | نوار پنج‌تایی اپ‌مانند با CTA شگفت‌انگیز و بج سبد | `.nx-bnav`, `.nx-bnav-cta`, `.nx-dot-badge` |
 
 ### شمارش سطح بخش index.html | Section-Level Inventory (116 units)
 

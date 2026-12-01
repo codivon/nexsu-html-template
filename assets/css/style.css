@@ -1076,3 +1076,53 @@ body:has(.nx-search-overlay.is-open) .nx-bnav{opacity:0;pointer-events:none}
   .nx-drop-flips .nx-flip{min-width:64px}
   .nx-flip b{font-size:21px}
 }
+
+/* ==================== v1.2 — Mobile UX & RTL drag fixes ==================== */
+
+/* --- Hero: aligned 2x2 stats grid on phones (was staggered flex-wrap) --- */
+@media (max-width:640px){
+  .nx-hero-stats{display:grid;grid-template-columns:repeat(2,1fr);gap:18px 10px;margin-top:30px}
+  .nx-hstat{text-align:center}
+  .nx-hstat b{font-size:25px}
+  .nx-hstat span{font-size:10.5px}
+}
+
+/* --- Hero visual: float cards become stacked full-width chips under the image
+       (absolute positioning left big dead gaps and overlaps on phones) --- */
+@media (max-width:640px){
+  .nx-hero-visual{height:auto;display:flex;flex-direction:column;gap:10px;margin-top:26px}
+  .nx-hero-visual [data-parallax]{position:static!important}
+  .nx-hv-img{position:relative;inset:auto;order:-1}
+  .nx-hv-img img{aspect-ratio:16/11}
+  .nx-hv-float{animation:none;padding:11px 14px}
+  .nx-hv-float--a,.nx-hv-float--b,.nx-hv-float--c{top:auto;bottom:auto;inset-inline:auto}
+  .nx-scroll-hint{display:none}
+  .nx-const-node{width:calc(50% - 6px)}
+}
+
+/* --- Toasts slide from top on mobile: never cover bottom nav or FABs --- */
+@media (max-width:1024px){
+  .nx-toasts{top:calc(58px + env(safe-area-inset-top));bottom:auto;inset-inline:12px;align-items:stretch}
+  .nx-toast{width:100%;max-width:none;min-width:0}
+}
+
+/* --- App-feel polish: kill double-tap flash, lock horizontal rubber band --- */
+*{-webkit-tap-highlight-color:transparent}
+body{overscroll-behavior-x:none}
+.nx-bnav a,.nx-bnav button,.nx-icon-btn,.nx-btn{touch-action:manipulation}
+
+/* --- Slider thumbs stay grabbable on touch --- */
+.nx-rt-compare{touch-action:none}
+.nx-fps-slider{touch-action:none}
+
+/* --- Bottom nav: tighter labels so 5 items breathe on 360px screens --- */
+@media (max-width:360px){
+  .nx-bnav a,.nx-bnav button{font-size:9px;padding:6px 1px;gap:2px}
+  .nx-bnav-cta>i{width:40px;height:40px}
+}
+
+/* --- Mobile menu sheet: full-bleed app sheet with drag handle --- */
+@media (max-width:640px){
+  #nxMobileNav .nx-modal-panel{width:100%;max-width:100%;border-radius:20px 20px 0 0;max-height:92dvh}
+  #nxMobileNav .nx-modal-panel::before{content:"";display:block;width:42px;height:4px;border-radius:99px;background:var(--line-2);margin:10px auto 0}
+}
